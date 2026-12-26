@@ -88,6 +88,9 @@ $$('.filtr').forEach(f=>{f.hidden=false;const B=$$('button',f);B.forEach(b=>b.on
 const tx=$('.text');if(tx&&$('#cteni')){const c=$('#cteni i'),s=$('#cteni svg'),H=$$('.text h2[id]'),A=$$('.obsahl a');let tk;const po=()=>{tk=0;const r=tx.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight*.7)));$('#cteni').style.opacity=p>0&&p<1?1:0;c.style.transform=`scaleX(${p})`;s.style.transform=`translateX(${p*innerWidth}px)`;let n=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)n=i});A.forEach((a,i)=>a.classList.toggle('on',i===n))};addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(po))},{passive:true});po()}
 const od=$('.obsahl details');if(od&&innerWidth<=1000)od.open=false;
 
+// kopírování čísla účtu
+$$('[data-kopie]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(b.dataset.kopie)}catch(e){ok=false}b.textContent=ok?'Zkopírováno':b.dataset.kopie;if(ok)setTimeout(()=>b.textContent=t,2500)}});
+
 // jemné objevení při posunu
 const O=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vid');O.unobserve(x.target)}}),{threshold:.12});$$('.od').forEach(e=>KLID?e.classList.add('vid'):O.observe(e));
 })();

@@ -163,3 +163,8 @@ footer.pat>.w{gap:26px}.clh.papir .nadpis{grid-template-columns:minmax(0,1fr) 76
 @media print{.hl nav,.hl details,#cteni,.obsahl,.zaver,footer.pat,.rezim{display:none!important}.clh.foto,.clh.mapka{min-height:0;color:#000;background:none}.clh .obal,#mapka{display:none}body{background:#fff;color:#000}}
 /* samostatné stránky mimo rubriky */
 .sama .eyebrow{color:var(--tera);font-weight:600}.sama h1{font-size:clamp(44px,6vw,88px);max-width:13em}
+/* espresso: dobrovolný příspěvek */
+.kafe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;background:var(--pisek);padding:clamp(26px,4vw,56px);margin-bottom:clamp(44px,6vw,90px)}.kafe .ik{width:84px;color:var(--tera);margin-bottom:14px;overflow:visible}.kafe h2{font-size:clamp(32px,3.4vw,52px)}.kafe p{margin-top:14px;max-width:34em}.kafe .kafe-m{font-size:16px;color:var(--tlum)}.kafe .kafe-t>div{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:10px}.kafe .vic{border-width:0 0 1px;border-style:solid}.kafe-q{background:#fff;padding:18px}.kafe-q img{width:clamp(180px,17vw,230px);height:auto}
+@media(max-width:760px){.kafe{grid-template-columns:minmax(0,1fr);margin-inline:-18px}.kafe-q{justify-self:start}}
+@media(min-width:1001px){.kafe-m{display:none}}
+@media print{.kafe{display:none}}
